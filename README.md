@@ -1,48 +1,45 @@
-# Anna
+# Workload Planner — FastAPI + React (work in progress)
 
-Планувальник робочого навантаження.
+A full-stack task planner: create tasks with an estimate, due date and priority, see them in a list, and mark them done.
 
-- **backend/** — API на Python (FastAPI + SQLite)
-- **frontend/** — інтерфейс на React (Vite)
+> 🚧 **Work in progress** — personal learning project. The backend and frontend skeletons are in place; features are being implemented step by step (see the roadmap below).
 
-## Запуск для розробки
+## Stack
 
-Потрібні два термінали одночасно.
+| Part | Technology |
+|---|---|
+| Backend | Python, FastAPI, SQLModel, SQLite |
+| Frontend | React, Vite |
 
-### Бекенд
+## Run for development
 
-```
+Backend:
+
+```bash
 cd backend
 python -m venv venv
-venv\Scripts\activate
+# Windows: venv\Scripts\activate   |   macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Працює на http://localhost:8000 — тест API: http://localhost:8000/docs
+API on http://localhost:8000, docs at http://localhost:8000/docs
 
-### Фронтенд
+Frontend:
 
-```
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Працює на http://localhost:5173 — з цією адресою і працюєш у браузері.
+App on http://localhost:5173
 
-## План (перша версія)
+## Roadmap
 
-Кожен файл містить `TODO (крок N)` — виконуй по порядку, після кожного робочого кроку роби `git commit`.
-
-1. Бекенд запускається, `/docs` відкривається
-2. `models.py`: клас `Task`, база `planner.db` створюється
-3. `GET /api/tasks` — список
-4. `POST /api/tasks` — створити
-5. `PATCH /api/tasks/{id}` — змінити статус
-6. `CORSMiddleware` для `localhost:5173`
-7. Фронтенд запускається, показує сторінку
-8. Проксі `/api` → `localhost:8000` працює
-9. `TaskList` показує завдання з бекенда
-10. `TaskForm` додає завдання
-11. Кнопка «виконано» міняє статус
+- [ ] Backend starts, `/docs` available
+- [ ] `Task` model, `planner.db` created
+- [ ] Task API endpoints (list, create, update)
+- [ ] Task list in React
+- [ ] Task form (title, estimated hours, due date, priority)
+- [ ] "Done" button on each task
